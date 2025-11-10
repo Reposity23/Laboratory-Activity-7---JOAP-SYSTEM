@@ -1,0 +1,155 @@
+
+**Prompt: Build a MERN Stack Web-Based Supplier Management System for JOAP Hardware Trading**
+
+You are tasked with building a fully functional **MERN stack web application** that serves as a **Web-Based Supplier Management System for JOAP Hardware Trading**, fulfilling the requirements of **Laboratory Activity #7** for a software engineering course. The system must be designed using the **direct save** and **append-only** data model:
+
+* **Direct Save:** All data is saved immediately upon submission.
+* **Append-Only:** Data is never edited or deleted. Errors are corrected using new “Reversing Entries” or “Adjusting Entries” (only creation forms required).
+
+---
+
+### **Core Technologies**
+
+* **Frontend:** React.js (Create React App)
+* **Backend:** Node.js with Express
+* **Database:** MongoDB (Railway)
+
+**Database Connection:**
+
+```
+mongodb://mongo:GetKJBcOBqYPbAeWgnqAiKJbdiKTaiwk@metro.proxy.rlwy.net:59892
+```
+
+**Additional Instructions for DB:**
+
+* Ensure all operations (users, items, suppliers) use this connection.
+* The app must be fully functional with the DB, including checks for unique IDs, supplier existence, and search functionality.
+
+---
+
+### **Project Context**
+
+* The system is for a wholesale hardware supplier.
+* Reference documentation: **“chapter 1-3 attempt #3 (4).docx”** should be scanned/used as a reference for system requirements and research.
+
+---
+
+### **Forms to Implement**
+
+#### **Major Form 1: User Registration**
+
+* **Purpose:** Admin/Owner creates new employee accounts.
+
+* **Fields (10+):**
+
+  * firstName, lastName, email, mobileNumber, username, password, confirmPassword
+  * access (dropdown: admin/employee)
+  * securityQuestion (dropdown: 2 options)
+  * securityAnswer
+  * Submit button
+
+* **Validation:**
+
+  * All required
+  * Email format valid
+  * Mobile PH number 11 digits
+  * Password ≥ 8 characters, confirm matches
+  * Show errors next to fields
+
+* **Backend:**
+
+  * Route: `/api/users/register`
+  * Password hashed with bcrypt
+  * Save user to `users` collection
+  * Return success message to front end
+
+---
+
+#### **Major Form 2: Add New Inventory Item**
+
+* **Purpose:** Add new items and supplier info.
+
+* **Fields (10+):**
+
+  * itemName, itemID, itemPrice, itemQuantity, category, supplierID, supplierName, supplierContacts, reorderLevel, description
+  * Submit button
+
+* **Validation:**
+
+  * Required: itemName, itemID, itemPrice, itemQuantity, supplierID
+  * itemPrice, itemQuantity, reorderLevel > 0
+  * itemID unique (backend check)
+  * Show error messages
+
+* **Backend:**
+
+  * Route: `/api/inventory/add`
+  * Save item to `items` collection
+  * Check/add supplier in `suppliers` collection if not exists
+  * Return success message
+
+---
+
+#### **Supporting Form 1: Login Form**
+
+* **Purpose:** Users log in
+
+* **Fields:** role (dropdown: admin/employee), username, password, submit button
+
+* **Validation:** required, show “Invalid username or password” if fail
+
+* **Backend:** `/api/users/login`
+
+  * Verify user and password with bcrypt
+  * Return JWT if successful
+
+* **Hardcoded Admin Accounts:**
+
+  1. **Admin**
+
+     * Username: `ADMINJOAP@2025`
+     * Password: `HARDwARE2025`
+  2. **Owner**
+
+     * Username: `joapHARDWAREOWNER`
+     * Password: `JOAPSYSTEM2025tip`
+
+---
+
+#### **Supporting Form 2: Inventory Search Bar**
+
+* **Purpose:** Search items in inventory
+* **Fields:** searchQuery, searchButton
+* **Validation:** cannot be empty
+* **Backend:** `/api/inventory/search`
+
+  * Search `items` collection by itemName (case-insensitive) or itemID
+  * Return matching items
+
+---
+
+### **UX & Accessibility Requirements**
+
+* Every input has a `<label>`
+* Placeholders for all inputs
+* Clear error messages
+
+---
+
+### **Functional Requirements**
+
+* React front end communicates with Node/Express backend via REST API
+* MongoDB stores users, items, suppliers
+* All forms fully validated and functional
+* Search and unique ID checks must work
+* Passwords stored hashed (bcrypt)
+* JWT authentication implemented for login
+
+---
+
+### **Additional Notes**
+
+* Ensure the system works end-to-end with the Railway MongoDB URL.
+* Use the **reference document** for additional requirements and research.
+* The system should be fully functional for assignment submission.
+
